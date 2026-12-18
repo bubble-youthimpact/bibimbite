@@ -301,4 +301,31 @@
   })();
 
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- "Open the app" bar on phones ---------- */
+  (function () {
+    var APP_URL = "https://app.bibimbite.com/";
+    var KEY = "bb-app-bar-closed";
+    if (isPreview || body.getAttribute("data-section") === "app") return;
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;
+    try { var closed = +localStorage.getItem(KEY); if (closed && Date.now() - closed < 14 * 864e5) return; } catch (err) { /* storage blocked: show it */ }
+    var icon = document.querySelector('link[rel="apple-touch-icon"]');
+    var bar = document.createElement("div");
+    bar.className = "app-banner";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Bibimbite app");
+    bar.innerHTML = '<img src="' + (icon ? icon.href : "") + '" alt="" width="44" height="44">' +
+      '<div class="ab-text"><strong>Bibimbite app</strong><small>Free food-business training</small></div>' +
+      '<a class="btn" href="' + APP_URL + '">Open</a>' +
+      '<button class="ab-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
+    body.appendChild(bar);
+    body.classList.add("has-app-bar");
+    setTimeout(function () { bar.classList.add("show"); }, 1200);
+    bar.querySelector(".ab-close").addEventListener("click", function () {
+      bar.classList.remove("show");
+      body.classList.remove("has-app-bar");
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (err) { /* ignore */ }
+      setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
+    });
+  })();
 })();

@@ -37,9 +37,11 @@ a{color:var(--mint)}
 <style>
 .zig{background-image:linear-gradient(135deg,var(--lime) 25%,transparent 25%),linear-gradient(225deg,var(--lime) 25%,transparent 25%),linear-gradient(315deg,var(--mint) 25%,transparent 25%),linear-gradient(45deg,var(--mint) 25%,transparent 25%);background-size:20px 20px;background-position:0 0,10px 0,10px -10px,0 10px}
 #stage{position:fixed;inset:0;display:grid;place-items:center}
-@media(min-width:1024px) and (min-height:700px){#stage{background-image:linear-gradient(135deg,var(--lime) 25%,transparent 25%),linear-gradient(225deg,var(--lime) 25%,transparent 25%),linear-gradient(315deg,var(--mint) 25%,transparent 25%),linear-gradient(45deg,var(--mint) 25%,transparent 25%);background-size:44px 44px;background-position:0 0,22px 0,22px -22px,0 22px}#stage::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.93}}
+.stagelink{display:none}
+@media(min-width:1024px) and (min-height:700px){#stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}.stagelink{display:inline-flex;align-items:center;gap:6px;padding:9px 18px 9px 12px;border-radius:999px;color:var(--ink);font-weight:650;font-size:15px;text-decoration:none;opacity:.75;transition:opacity .15s,background .15s}.stagelink:hover,.stagelink:focus-visible{opacity:1;background:var(--card)}.stagelink svg{width:18px;height:18px}}
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){.stagelink{display:none!important}}:root.native .stagelink{display:none!important}
 #app{position:relative;z-index:1;width:100%;height:100%;padding-left:var(--sal);padding-right:var(--sar);background:var(--app);display:flex;flex-direction:column;overflow:hidden}
-@media(min-width:1024px) and (min-height:700px){#app{width:430px;height:min(920px,calc(100% - 40px));border-radius:36px;box-shadow:0 30px 80px #0005,0 0 0 1px var(--line)}}
+@media(min-width:1024px) and (min-height:700px){#app{flex:none;width:430px;height:min(880px,calc(100% - 100px));border-radius:36px;box-shadow:0 30px 80px #0005,0 0 0 1px var(--line)}}
 #splash{position:absolute;inset:0;z-index:50;padding:var(--sat) 0 var(--sab);background:#0f2418;color:#f2f6ea;display:grid;place-items:center;text-align:center;transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .logo{width:104px;height:104px;border-radius:50%;animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
@@ -367,7 +369,7 @@ ul.bl,ol.bl{margin:10px 0 0;padding-left:22px}ul.bl li+li,ol.bl li+li{margin-top
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="fabslot"></div>
 <div id="overlay"></div>
-</div></div>
+</div><a class="stagelink" href="https://bibimbite.com/" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to website</a></div>
 
 <script>
 {
@@ -632,11 +634,11 @@ function introScreen(){const pw=PATH.map(([p,c])=>`<div><i style="background:${c
  `<div class="sl">${LOGO(84)}<h1>Bibimbite Growth Path</h1><p>${t('home.hero.body')}</p></div>`,
  `<div class="sl"><h1 style="margin-top:0">${t('home.impact.title')}</h1><p>${t('home.impact.sub')}</p><div class="imp">${[['50','home.impact.trained'],['45','home.impact.launched'],['40%','home.impact.income'],['450+','home.impact.members']].map(([a,b])=>`<div><b>${a}</b><span>${t(b)}</span></div>`).join('')}</div><p class="xs" style="margin-top:14px">${t('home.cta.body')}</p></div>`,
  `<div class="sl"><h1 style="margin-top:0">${t('home.academy.title')}</h1><p>${t('home.academy.body')}</p><div class="pw">${pw}</div></div>`];
- $('#overlay').innerHTML=`<div class="onb${IS_WEB?' hasweb':''}">${toSite()}<div class="slides" id="onbS">${slides.join('')}</div><div class="foot"><div class="dots">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn full" id="onbNext" data-act="onbNext">${t('onb.next')}</button><button class="btn ghost full" data-act="onbHave" id="onbSkip">${t('au.have')}</button></div></div>`;
+ $('#overlay').innerHTML=`<div class="onb"><div class="slides" id="onbS">${slides.join('')}</div><div class="foot"><div class="dots">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn full" id="onbNext" data-act="onbNext">${t('onb.next')}</button><button class="btn ghost full" data-act="onbHave" id="onbSkip">${t('au.have')}</button></div></div>`;
  const s=$('#onbS');s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);document.querySelectorAll('.onb .dots i').forEach((d,j)=>d.classList.toggle('on',i===j));$('#onbNext').textContent=X[i===slides.length-1?'au.create':'onb.next']},{passive:true})}
 function authScreen(){if(!introSeen)return introScreen();const up=authMode==='signup',demo=Auth&&Auth.mode==='demo';
  $('#overlay').innerHTML=`<div class="onb auth"><div class="scr"><div class="wrap">
- ${toSite()}<div class="row" style="gap:12px">${LOGO(48)}<b style="font-size:18px">Bibimbite</b></div>
+ <div class="row" style="gap:12px">${LOGO(48)}<b style="font-size:18px">Bibimbite</b></div>
  <h1>${t(up?'au.up.t':'au.in.t')}</h1><p class="sub">${t(up?'au.up.s':'au.in.s')}</p>
  <div class="seg dk mt3" role="tablist">${[['signin','au.in'],['signup','au.up']].map(([k,l])=>`<button role="tab" data-act="authMode" data-v="${k}" aria-pressed="${authMode===k}" aria-selected="${authMode===k}">${t(l)}</button>`).join('')}</div>
  <button class="gbtn mt3" data-act="google" ${authBusy?'disabled':''}>${authBusy==='google'?'<span class="spin"></span>':GLOGO}<span>${t('au.google')}</span></button>

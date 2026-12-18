@@ -69,6 +69,9 @@ a{color:var(--mint)}
 @keyframes inR{from{transform:translateX(36px);opacity:0}}@keyframes inL{from{transform:translateX(-36px);opacity:0}}@keyframes fade{from{opacity:0}}
 #tabs{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(6px,calc((100% - 560px)/2)) calc(var(--sab) + 6px)}
 #tabs.hide{display:none}
+#tabs.six{grid-template-columns:repeat(6,minmax(0,1fr))}#tabs.six button{font-size:11px}#tabs.six .pill{width:48px}
+.admchips{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:2px}.admchips .chip{flex:none}.admn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--clay);color:#fff;font-size:11px}
+.admstars{color:var(--lime);font-size:20px;letter-spacing:2px}.admstars span{color:var(--line)}.seg.sm3 button{min-height:38px;font-size:13px}
 #tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;font-size:12px;white-space:nowrap;font-weight:600;color:var(--mute);cursor:pointer;border-radius:14px;min-height:54px}
 #tabs button .pill svg{width:24px;height:24px}
 #tabs button .pill{width:56px;height:30px;border-radius:99px;display:grid;place-items:center;transition:background .2s}
@@ -433,7 +436,7 @@ const X={
  'plan.prev':'Back','plan.next':'Next question','plan.all':'See whole plan','plan.download':'Download plan',
  'learn.sub':'30 modules in six pathways','all':'All','coming':'Coming soon','next.up':'Up next','continue.lesson':'Lesson {n}: {title}',
  'track.flow':'This month at a glance','track.prev':'Previous month','track.next':'Next month','delete.q':'Delete this?','cancel':'Cancel','confirm':'Yes, delete',
- 'seg.price':'Price','seg.rcost':'Recipe','seg.track':'Money','seg.plan':'Plan','seg.goals':'Goals','seg.act':'Activity','seg.out':'My business','seg.streak':'Day streak','au.legal':'By continuing, you confirm you’re 18 or older and agree to our','au.and':'and','au.legal2':', including your information being stored with Google Firebase outside Rwanda.','legal.terms':'Terms of Use','legal.privacy':'Privacy Policy','legal.site':'Our website','web.back':'Back to website','sync.synced':'Synced to your account','sync.saving':'Saving to your account…','sync.offline':'Offline: changes will sync when you’re back online','sync.error':'Couldn’t sync just now. We’ll try again.','sync.local':'Saved on this device','sync.loading':'Loading your progress…','sync.updated':'Updated with changes from your other phone','au.in':'Sign in','au.up':'Create account','au.in.t':'Welcome back','au.in.s':'Sign in to continue your learning.','au.up.t':'Create your account','au.up.s':'Save your progress and pick up where you left off on any phone.','au.google':'Continue with Google','au.or':'or','au.in.go':'Sign in','au.up.go':'Create account','au.forgot':'Forgot password?','au.swap.in':'Already have an account?','au.swap.up':'New to Bibimbite?','au.pwHint':'At least 8 characters.','au.show':'Show password','au.hide':'Hide password','au.have':'I already have an account','au.create':'Create account','au.demo':'Demo mode: accounts are saved on this device until the app is connected to Firebase.','au.demo.preview':'This preview can’t reach Firebase, so accounts here are demo accounts saved on this device. On your website, sign-in uses Firebase.','au.e.name':'Enter your name.','au.e.pw':'Enter your password.','au.reset.t':'Reset your password','au.reset.s':'Enter the email you signed up with and we will send you a link to choose a new password.','au.reset.go':'Send reset link','au.reset.sent':'Check your email for a reset link','au.signout':'Sign out','au.signout.q':'Sign out of Bibimbite? Your progress stays saved with your account.','au.signedout':'Signed out','au.acct':'Account','au.via.g':'Signed in with Google','au.via.e':'Signed in with email and password','au.changepw':'Change password','au.changepw.s':'We email you a link to set a new one','au.del':'Delete account','au.del.s':'Removes your account and progress','au.del.q':'Delete your account and all your progress? This cannot be undone.','au.deleted':'Account deleted','su.kick':'Almost done','su.t':'Set up your learning','su.s':'You can change any of this later in your profile.','su.name':'Your name','su.as':'Signed in as {email}.','theme':'Appearance','theme.sub':'Choose light or dark, or follow your phone.','theme.system':'System','theme.light':'Light','theme.dark':'Dark','ring.done':'Goal met','ring.of':'of {n} XP','qa.money':'Money tracker','qa.items':'{n} items to buy','qa.mentor':'Ask an advisor','r.time':'Minutes','r.serves':'Servings','r.cost':'RWF, example','act.lessons':'Lessons','act.quiz':'Quiz','visitors.note':'Visitor statistics for administrators need the Bibimbite server, so they are not part of this app.'
+ 'seg.price':'Price','seg.rcost':'Recipe','seg.track':'Money','seg.plan':'Plan','seg.goals':'Goals','seg.act':'Activity','seg.out':'My business','seg.streak':'Day streak','au.legal':'By continuing, you confirm you’re 18 or older and agree to our','au.and':'and','au.legal2':', including your information being stored with Google Firebase outside Rwanda.','legal.terms':'Terms of Use','legal.privacy':'Privacy Policy','legal.site':'Our website','tab.admin':'Admin','req.saved.local':'Saved on this phone','req.sending':'Sending…','req.waiting':'Will send when you’re online','req.st.sent':'Sent','req.st.progress':'In progress','req.st.done':'Done','fb.sent':'Thank you — your feedback was sent','out.sent':'Thank you — your update was sent','adm.sub':'Requests, applications, feedback and business updates from learners.','adm.all':'All','adm.mentor':'Mentoring','adm.franchise':'Franchise','adm.feedback':'Feedback','adm.outcome':'Business updates','adm.open':'To do','adm.everything':'Everything','adm.t.mentor':'Mentoring request','adm.t.franchise':'Franchise application','adm.t.feedback':'Module feedback','adm.t.outcome':'Business update','adm.f.topic':'Topic','adm.f.date':'Preferred day','adm.f.details':'Details','adm.f.business':'Business','adm.f.location':'Location','adm.f.module':'Module','adm.f.comment':'Comment','adm.f.started':'Started selling','adm.f.btype':'Type of business','adm.f.before':'Monthly income before','adm.f.after':'Monthly income now','adm.status':'Status','adm.st.new':'New','adm.st.progress':'In progress','adm.st.done':'Done','adm.saved':'Status updated','adm.saveErr':'Couldn’t update. Check your connection and try again.','adm.denied':'Only admins can see this page.','adm.loadErr':'Couldn’t load. Check your connection and try again.','adm.retry':'Try again','adm.loading':'Loading…','adm.empty':'Nothing here yet.','adm.emptyOpen':'All done. Nothing waiting.','adm.noname':'No name','adm.email':'Email','adm.csv':'Download as spreadsheet (CSV)','adm.refresh':'Refresh','web.back':'Back to website','sync.synced':'Synced to your account','sync.saving':'Saving to your account…','sync.offline':'Offline: changes will sync when you’re back online','sync.error':'Couldn’t sync just now. We’ll try again.','sync.local':'Saved on this device','sync.loading':'Loading your progress…','sync.updated':'Updated with changes from your other phone','au.in':'Sign in','au.up':'Create account','au.in.t':'Welcome back','au.in.s':'Sign in to continue your learning.','au.up.t':'Create your account','au.up.s':'Save your progress and pick up where you left off on any phone.','au.google':'Continue with Google','au.or':'or','au.in.go':'Sign in','au.up.go':'Create account','au.forgot':'Forgot password?','au.swap.in':'Already have an account?','au.swap.up':'New to Bibimbite?','au.pwHint':'At least 8 characters.','au.show':'Show password','au.hide':'Hide password','au.have':'I already have an account','au.create':'Create account','au.demo':'Demo mode: accounts are saved on this device until the app is connected to Firebase.','au.demo.preview':'This preview can’t reach Firebase, so accounts here are demo accounts saved on this device. On your website, sign-in uses Firebase.','au.e.name':'Enter your name.','au.e.pw':'Enter your password.','au.reset.t':'Reset your password','au.reset.s':'Enter the email you signed up with and we will send you a link to choose a new password.','au.reset.go':'Send reset link','au.reset.sent':'Check your email for a reset link','au.signout':'Sign out','au.signout.q':'Sign out of Bibimbite? Your progress stays saved with your account.','au.signedout':'Signed out','au.acct':'Account','au.via.g':'Signed in with Google','au.via.e':'Signed in with email and password','au.changepw':'Change password','au.changepw.s':'We email you a link to set a new one','au.del':'Delete account','au.del.s':'Removes your account and progress','au.del.q':'Delete your account and all your progress? This cannot be undone.','au.deleted':'Account deleted','su.kick':'Almost done','su.t':'Set up your learning','su.s':'You can change any of this later in your profile.','su.name':'Your name','su.as':'Signed in as {email}.','theme':'Appearance','theme.sub':'Choose light or dark, or follow your phone.','theme.system':'System','theme.light':'Light','theme.dark':'Dark','ring.done':'Goal met','ring.of':'of {n} XP','qa.money':'Money tracker','qa.items':'{n} items to buy','qa.mentor':'Ask an advisor','r.time':'Minutes','r.serves':'Servings','r.cost':'RWF, example','act.lessons':'Lessons','act.quiz':'Quiz','visitors.note':'Visitor statistics for administrators need the Bibimbite server, so they are not part of this app.'
 };
 function t(k,v){let s=EN[k]??X[k]??k;if(v)for(const a in v)s=s.split('{'+a+'}').join(v[a]);return esc(s)}
 const LANGS=[['en','English','EN'],['rw','Ikinyarwanda','RW'],['fr','Français','FR']];
@@ -542,8 +545,8 @@ function parse(h){h=(h||'').replace(/^#/,'');let m;
  if(m=h.match(/^r-([a-z0-9-]+)$/))return{v:'recipe',s:m[1]};
  if(m=h.match(/^tools-(price|rcost|track|plan)$/))return{v:'tools',k:m[1]};
  return{v:h}}
-const TABOF={home:'home',learn:'learn',module:'learn',lesson:'learn',quiz:'learn',sheet:'learn',recipes:'recipes',recipe:'recipes',shop:'recipes',tools:'tools',me:'me',goals:'me',badges:'me',cert:'me',mentor:'me',account:'me',about:'me',backup:'me',search:'home'};
-const DEPTH={home:0,learn:0,recipes:0,tools:0,me:0,module:1,recipe:1,goals:1,badges:1,cert:1,mentor:1,account:1,about:1,backup:1,search:1,shop:1,lesson:2,quiz:2,sheet:2};
+const TABOF={admin:'admin',home:'home',learn:'learn',module:'learn',lesson:'learn',quiz:'learn',sheet:'learn',recipes:'recipes',recipe:'recipes',shop:'recipes',tools:'tools',me:'me',goals:'me',badges:'me',cert:'me',mentor:'me',account:'me',about:'me',backup:'me',search:'home'};
+const DEPTH={admin:0,home:0,learn:0,recipes:0,tools:0,me:0,module:1,recipe:1,goals:1,badges:1,cert:1,mentor:1,account:1,about:1,backup:1,search:1,shop:1,lesson:2,quiz:2,sheet:2};
 function parent(r){return{module:'learn',lesson:'m-'+r.n,quiz:'m-'+r.n,sheet:'m-'+r.n,recipe:'recipes',search:'home',shop:'recipes'}[r.v]||'me'}
 /* navigation history: back returns to the page the person came from */
 const navStack=[];let lastHash=location.hash,navReplace=false;
@@ -562,7 +565,7 @@ function render(){if(!D)return;stopSpeak();closeSheet();$('#overlay').innerHTML=
  const root=depth===0;const b=$('#bar');b.className=root?'big':'';
  b.innerHTML=(root?'':`<button class="ib" data-act="back" aria-label="Back">${I('left')}</button>`)+`<div class="ttl">${out.title||''}</div>`+(out.actions||'')+(root?`<button class="ib" data-go="search" aria-label="${t('search.title')}">${I('search')}</button><button class="chip-streak" data-go="badges" aria-label="${t('streak',{n:streak()})}">${I('flame')}${streak()}</button>`:'');
  // tabs
- const tb=$('#tabs');tb.className=out.immersive?'hide':'';tb.innerHTML=TABS.map(([k,ic,l])=>`<button data-go="${k}" ${k===tab?'aria-current="page"':''}><span class="pill">${I(ic)}</span>${t(l)}</button>`).join('');
+ const tb=$('#tabs');const tabs=isAdmin()?[...TABS,['admin','shield','tab.admin']]:TABS;tb.className=(out.immersive?'hide':'')+(tabs.length>5?' six':'');tb.innerHTML=tabs.map(([k,ic,l])=>`<button data-go="${k}" ${k===tab?'aria-current="page"':''}><span class="pill">${I(ic)}</span>${t(l)}</button>`).join('');
  const v=$('#view');v.innerHTML=out.html+(out.fab?'<div style="height:84px"></div>':'');$('#fabslot').innerHTML=out.fab||'';v.className='';void v.offsetWidth;v.className=tab!==prevTab&&depth===0?'anim-t':depth>prevDepth?'anim-f':depth<prevDepth?'anim-b':'anim-t';
  v.scrollTop=0;prevDepth=depth;prevTab=tab;out.after&&out.after();
  document.title=(out.title?String(out.title).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')+' · ':'')+'Bibimbite';
@@ -602,31 +605,75 @@ const FirebaseAuth={mode:'firebase',
 const Sync={uid:null,timer:0,state:'local',pushing:null,
  on(){return Auth&&Auth.mode==='firebase'&&!!this.uid},
  url(){return`https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/users/${this.uid}`},
- async req(method,body){const tok=await Auth.a.currentUser.getIdToken();const r=await fetch(this.url(),{method,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+ role:'',
+ async req(method,body,qs=''){const tok=await Auth.a.currentUser.getIdToken();const r=await fetch(this.url()+qs,{method,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
   if(r.status===404)return null;if(!r.ok)throw{code:'sync/http-'+r.status};return method==='DELETE'?{}:r.json()},
  dirty(v){const k=KEY+':unsynced';try{if(v===undefined)return localStorage.getItem(k)==='1';localStorage.setItem(k,v?'1':'0')}catch(e){return false}},
  set(st){this.state=st;document.querySelectorAll('[data-sync]').forEach(el=>{el.textContent=X['sync.'+st]||''})},
  label(){return Auth&&Auth.mode==='firebase'?'sync.'+this.state:'saved.local'},
- async pull(){const d=await this.req('GET');const f=d&&d.fields;return f?{t:+(f.t&&f.t.integerValue||0),state:f.state&&f.state.stringValue}:null},
+ async pull(){const d=await this.req('GET');const f=d&&d.fields;this.setRole(f&&f.role&&f.role.stringValue||'');return f?{t:+(f.t&&f.t.integerValue||0),state:f.state&&f.state.stringValue}:null},
+ setRole(r){if(r===this.role)return;this.role=r;if(USER&&S.profile)render()},
  apply(json){const o=JSON.parse(json);S=Object.assign(blank(),o);if(S.profile){S.profile.uid=USER.uid;S.profile.email=USER.email||S.profile.email}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyTheme()},
  schedule(){if(!this.on())return;this.dirty(true);clearTimeout(this.timer);this.set(navigator.onLine===false?'offline':'saving');this.timer=setTimeout(()=>this.push(),1200)},
  async push(){if(!this.on())return;clearTimeout(this.timer);if(this.pushing)return this.pushing;
-  this.pushing=(async()=>{this.set('saving');try{await this.req('PATCH',{fields:{state:{stringValue:JSON.stringify(S)},t:{integerValue:String(S.t||Date.now())},v:{integerValue:'1'},updated:{timestampValue:new Date().toISOString()}}});this.dirty(false);this.set('synced')}
+  this.pushing=(async()=>{this.set('saving');try{await this.req('PATCH',{fields:{state:{stringValue:JSON.stringify(S)},t:{integerValue:String(S.t||Date.now())},v:{integerValue:'1'},updated:{timestampValue:new Date().toISOString()}}},'?updateMask.fieldPaths=state&updateMask.fieldPaths=t&updateMask.fieldPaths=v&updateMask.fieldPaths=updated');this.dirty(false);this.set('synced')}
    catch(e){this.dirty(true);this.set(navigator.onLine===false||(e&&e.name==='TypeError')?'offline':'error')}})();
   try{await this.pushing}finally{this.pushing=null}},
  /* on sign-in: newest copy wins (this phone or the account) */
  async start(u){this.uid=u.uid;if(Auth.mode!=='firebase'){this.set('local');return}this.set('saving');
   try{const r=await this.pull();if(r&&r.state&&r.t>(S.t||0))this.apply(r.state);
-   if((!r&&S.profile)||(r&&(S.t||0)>r.t)||this.dirty())await this.push();else this.set('synced')}
+   if((!r&&S.profile)||(r&&(S.t||0)>r.t)||this.dirty())await this.push();else this.set('synced');Inbox.send()}
   catch(e){this.set(navigator.onLine===false||(e&&e.name==='TypeError')?'offline':'error')}},
  /* when the app comes back to the screen: pick up changes made on another phone */
  async refresh(){if(!this.on()||navigator.onLine===false)return;if(this.dirty()){await this.push();return}
   try{const r=await this.pull();if(r&&r.state&&r.t>(S.t||0)){const typing=document.activeElement&&document.activeElement.matches('input,textarea,select');if(typing)return;this.apply(r.state);render();toast(t('sync.updated'),'refresh')}this.set('synced')}catch(e){}},
- async stop(){if(this.on()&&this.dirty())await this.push();clearTimeout(this.timer);this.uid=null;this.set('local')},
+ async stop(){if(this.on()&&this.dirty())await this.push();clearTimeout(this.timer);this.uid=null;this.role='';Admin.items=null;this.set('local')},
  async wipe(){if(this.on())await this.req('DELETE')}};
-addEventListener('online',()=>{if(Sync.on()&&Sync.dirty())Sync.push()});
+addEventListener('online',()=>{if(Sync.on()&&Sync.dirty())Sync.push();Inbox.send()});
+/* ---------- Requests, applications, feedback and business updates go to the Bibimbite team (Firestore: submissions) ---------- */
+const FS_BASE=()=>`https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents`;
+const fsVal=v=>v===null||v===undefined||v===''&&false?{nullValue:null}:typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):{stringValue:String(v)};
+const fsGet=f=>!f?null:'stringValue'in f?f.stringValue:'integerValue'in f?+f.integerValue:'doubleValue'in f?f.doubleValue:'booleanValue'in f?f.booleanValue:'timestampValue'in f?f.timestampValue:null;
+const fsDoc=d=>{const o={id:d.name.split('/').pop()};for(const k in d.fields||{})o[k]=fsGet(d.fields[k]);return o};
+async function fsFetch(path,opt={}){const tok=await Auth.a.currentUser.getIdToken();const r=await fetch(FS_BASE()+path,{...opt,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'}});if(!r.ok)throw{code:'fs/http-'+r.status,status:r.status};return r.json()}
+const SUB_KIND={reqs:'mentor',apps:'franchise',fb:'feedback',outs:'outcome'};
+const Inbox={busy:false,checked:0,
+ docId(x){return USER.uid+'_'+x.id},
+ fields(c,x){const p=S.profile||{};const b={type:SUB_KIND[c],uid:USER.uid,name:p.name||'',email:USER.email||'',region:p.region||'',lang:lang(),status:'new'};
+  if(c==='reqs')return{...b,topic:x.a||'',date:x.b||'',details:x.c||''};
+  if(c==='apps')return{...b,business:x.a||'',location:x.b||'',details:x.c||''};
+  if(c==='fb')return{...b,module:+x.n||0,rating:+x.rating||0,details:x.comment||''};
+  return{...b,started:!!x.started,businessType:x.type||'',incomeBefore:x.before??null,incomeAfter:x.after??null,details:x.notes||''}},
+ /* send anything not sent yet; safe to call often (each item has a fixed id, so it is never sent twice) */
+ async send(){if(this.busy||!Sync.on()||navigator.onLine===false)return;this.busy=true;let changed=false;
+  try{for(const c in SUB_KIND)for(const x of S[c]||[]){if(x.sent)continue;if(!x.id)x.id=uid();
+    const f=this.fields(c,x),fields={};for(const k in f)fields[k]=fsVal(f[k]);fields.createdAt={timestampValue:x.at||new Date().toISOString()};
+    try{await fsFetch(`/submissions?documentId=${encodeURIComponent(this.docId(x))}`,{method:'POST',body:JSON.stringify({fields})})}catch(e){if(e.status!==409)throw e}
+    x.sent=true;x.st=x.st||'new';changed=true}}
+  catch(e){}finally{this.busy=false;if(changed){save();if(cur&&cur.v==='mentor'&&!(document.activeElement&&document.activeElement.matches('input,textarea,select')))render()}}},
+ /* pick up what the team has done with this person's requests */
+ async statuses(){if(!Sync.on()||navigator.onLine===false||Date.now()-this.checked<30000)return;this.checked=Date.now();
+  try{const res=await fsFetch(':runQuery',{method:'POST',body:JSON.stringify({structuredQuery:{from:[{collectionId:'submissions'}],where:{fieldFilter:{field:{fieldPath:'uid'},op:'EQUAL',value:{stringValue:USER.uid}}},limit:500}})});
+   const st={};for(const r of res)if(r.document){const d=fsDoc(r.document);st[d.id]=d.status}
+   let changed=false;for(const c of['reqs','apps'])for(const x of S[c]){const v=st[this.docId(x)];if(v&&v!==x.st){x.st=v;changed=true}}
+   if(changed){save();if(cur&&cur.v==='mentor')render()}}catch(e){}},
+ label(x){if(!Sync.on())return['',t('req.saved.local')];if(!x.sent)return['',t(navigator.onLine===false?'req.waiting':'req.sending')];
+  return x.st==='done'?['done',t('req.st.done')]:x.st==='progress'?['started',t('req.st.progress')]:['',t('req.st.sent')]}};
+
+/* ---------- Admin: people whose users/{uid} document has role: "admin" ---------- */
+const isAdmin=()=>Sync.on()&&Sync.role==='admin';
+const ADM_TYPES=[['all','adm.all'],['mentor','adm.mentor'],['franchise','adm.franchise'],['feedback','adm.feedback'],['outcome','adm.outcome']];
+const Admin={items:null,loading:false,err:'',type:'all',show:'open',
+ async load(force){if(this.loading||(!force&&this.items))return;this.loading=true;this.err='';if(cur&&cur.v==='admin')render();
+  try{const res=await fsFetch(':runQuery',{method:'POST',body:JSON.stringify({structuredQuery:{from:[{collectionId:'submissions'}],orderBy:[{field:{fieldPath:'createdAt'},direction:'DESCENDING'}],limit:500}})});
+   this.items=res.filter(r=>r.document).map(r=>fsDoc(r.document))}
+  catch(e){this.err=e&&e.status===403?t('adm.denied'):t('adm.loadErr')}
+  finally{this.loading=false;if(cur&&cur.v==='admin')render()}},
+ list(){return(this.items||[]).filter(x=>(this.type==='all'||x.type===this.type)&&(this.show==='all'||x.status!=='done'))},
+ count(type){return(this.items||[]).filter(x=>(type==='all'||x.type===type)&&x.status==='new').length}};
+
 addEventListener('offline',()=>{if(Sync.on())Sync.set('offline')});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Sync.refresh();else if(Sync.on()&&Sync.dirty())Sync.push()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){Sync.refresh();Inbox.send()}else if(Sync.on()&&Sync.dirty())Sync.push()});
 const DEMO_KEY='bibimbite-auth-demo';
 const DemoAuth={mode:'demo',
  db(){try{return JSON.parse(localStorage.getItem(DEMO_KEY))||{users:{},session:null}}catch(e){return{users:{},session:null}}},
@@ -898,9 +945,26 @@ VIEWS.cert=()=>{const done=completedCount(),sub=!!S.cap,earned=done>=30&&sub;con
 let mentTab='m';
 VIEWS.mentor=()=>{const seg=`<div class="seg">${[['m',t('nav.mentoring')],['f',t('fran.title').split(' ')[0]]].map(([k,l])=>`<button data-act="mentTab" data-v="${k}" aria-pressed="${mentTab===k}">${l}</button>`).join('')}</div>`;
  const m=mentTab==='m';const list=m?S.reqs:S.apps;
- return{title:t('mentor.title'),html:`<p class="lead">${t('mentor.sub')}</p>${seg}
+ return{after:()=>Inbox.statuses(),title:t('mentor.title'),html:`<p class="lead">${t('mentor.sub')}</p>${seg}
  <div class="card mt"><h2>${m?t('mentor.ask'):t('fran.title')}</h2>${m?'':`<p class="mute sm mt2">${t('fran.sub')}</p>`}<form data-form="${m?'req':'app'}" class="mt">${m?fld(t('mentor.topic'),'<input class="in" name="a" required>',t('mentor.topic.hint'))+fld(t('mentor.date'),'<input class="in" type="date" name="b">')+fld(t('mentor.notes'),'<textarea class="in" name="c"></textarea>'):fld(t('fran.name'),'<input class="in" name="a" required>')+fld(t('fran.location'),'<input class="in" name="b" required>')+fld(t('fran.details'),'<textarea class="in" name="c"></textarea>',t('fran.details.hint'))}<button class="btn full mt">${m?t('mentor.send'):t('fran.send')}</button></form></div>
- <div class="sec-h"><h2>${m?t('mentor.mine'):t('fran.mine')}</h2></div>${list.length?`<div class="list">${list.map(x=>`<div class="li" style="align-items:flex-start"><span class="tx"><b>${esc(x.a)}</b><span>${esc(x.b||'')}</span><span class="pillst" style="margin-top:6px">${m?t('req.local'):t('fran.local')}</span></span><button class="ib" data-act="reqCopy" data-c="${m?'reqs':'apps'}" data-id="${x.id}" aria-label="${t('req.copy')}">${I('copy')}</button><button class="ib" data-act="del" data-c="${m?'reqs':'apps'}" data-id="${x.id}" aria-label="${t('common.delete')}">${I('trash')}</button></div>`).join('')}</div>`:`<div class="empty">${I(m?'hand':'store')}<p>${m?t('mentor.none'):t('fran.none')}</p></div>`}`}};
+ <div class="sec-h"><h2>${m?t('mentor.mine'):t('fran.mine')}</h2></div>${list.length?`<div class="list">${list.map(x=>`<div class="li" style="align-items:flex-start"><span class="tx"><b>${esc(x.a)}</b><span>${esc(x.b||'')}</span>${(([c,l])=>`<span class="pillst ${c}" style="margin-top:6px">${l}</span>`)(Inbox.label(x))}</span><button class="ib" data-act="reqCopy" data-c="${m?'reqs':'apps'}" data-id="${x.id}" aria-label="${t('req.copy')}">${I('copy')}</button><button class="ib" data-act="del" data-c="${m?'reqs':'apps'}" data-id="${x.id}" aria-label="${t('common.delete')}">${I('trash')}</button></div>`).join('')}</div>`:`<div class="empty">${I(m?'hand':'store')}<p>${m?t('mentor.none'):t('fran.none')}</p></div>`}`}};
+VIEWS.admin=()=>{if(!isAdmin())return{title:t('tab.admin'),html:`<div class="empty">${I('lock')}<p>${t('adm.denied')}</p></div>`};
+ if(!Admin.items&&!Admin.loading&&!Admin.err)setTimeout(()=>Admin.load(),0);
+ const seg=`<div class="chips admchips">${ADM_TYPES.map(([k,l])=>{const n=Admin.count(k);return`<button class="chip" data-act="admType" data-v="${k}" aria-pressed="${Admin.type===k}">${t(l)}${n?` <b class="admn">${n}</b>`:''}</button>`}).join('')}</div>
+ <div class="seg mt" role="group">${[['open','adm.open'],['all','adm.everything']].map(([k,l])=>`<button data-act="admShow" data-v="${k}" aria-pressed="${Admin.show===k}">${t(l)}</button>`).join('')}</div>`;
+ const fmtD=s=>{try{return new Date(s).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s||''}};
+ const row=(k,v)=>v===null||v===undefined||v===''?'':`<p class="sm mt2"><span class="mute">${k}:</span> ${esc(String(v))}</p>`;
+ const body=x=>x.type==='mentor'?row(t('adm.f.topic'),x.topic)+row(t('adm.f.date'),x.date)+row(t('adm.f.details'),x.details)
+  :x.type==='franchise'?row(t('adm.f.business'),x.business)+row(t('adm.f.location'),x.location)+row(t('adm.f.details'),x.details)
+  :x.type==='feedback'?`<p class="mt2 admstars" aria-label="${t('feedback.stars',{n:x.rating})}">${'★'.repeat(x.rating||0)}<span>${'★'.repeat(5-(x.rating||0))}</span></p>`+row(t('adm.f.module'),x.module?`${x.module} · ${mTitle(x.module)}`:'')+row(t('adm.f.comment'),x.details)
+  :row(t('adm.f.started'),x.started?t('outcome.yes'):t('outcome.notYet'))+row(t('adm.f.btype'),x.businessType)+row(t('adm.f.before'),x.incomeBefore==null?'':rwf(x.incomeBefore))+row(t('adm.f.after'),x.incomeAfter==null?'':rwf(x.incomeAfter))+row(t('adm.f.details'),x.details);
+ const stBtns=x=>`<div class="seg mt sm3" role="group" aria-label="${t('adm.status')}">${[['new','adm.st.new'],['progress','adm.st.progress'],['done','adm.st.done']].map(([k,l])=>`<button data-act="admSet" data-id="${esc(x.id)}" data-v="${k}" aria-pressed="${(x.status||'new')===k}">${t(l)}</button>`).join('')}</div>`;
+ const list=Admin.list();
+ const content=Admin.err?`<div class="empty">${I('info')}<p>${esc(Admin.err)}</p><button class="btn alt mt" data-act="admLoad">${t('adm.retry')}</button></div>`
+  :!Admin.items?`<div class="empty"><span class="spin" style="display:block;width:28px;height:28px;margin:0 auto;color:var(--mint)"></span><p>${t('adm.loading')}</p></div>`
+  :list.length?list.map(x=>`<div class="card mt"><div class="row" style="align-items:flex-start;gap:10px"><div class="grow"><span class="pillst ${x.status==='done'?'done':x.status==='progress'?'started':''}">${t('adm.t.'+x.type)}</span><h3 class="mt2">${esc(x.name||t('adm.noname'))}</h3><p class="mute xs">${esc(x.email||'')}${x.region?' · '+esc(x.region):''} · ${fmtD(x.createdAt)}</p></div>${x.email?`<a class="ib" href="mailto:${esc(x.email)}" aria-label="${t('adm.email')}">${I('mail')}</a>`:''}</div>${body(x)}${stBtns(x)}</div>`).join('')
+  :`<div class="empty">${I('check')}<p>${t(Admin.show==='open'?'adm.emptyOpen':'adm.empty')}</p></div>`;
+ return{title:t('tab.admin'),actions:`<button class="ib" data-act="admCsv" aria-label="${t('adm.csv')}">${I('down')}</button><button class="ib" data-act="admLoad" aria-label="${t('adm.refresh')}">${I('refresh')}</button>`,html:`<p class="lead">${t('adm.sub')}</p>${seg}${content}`}};
 VIEWS.account=()=>{const p=S.profile;const g=USER.provider==='google';return{title:t('settings.title'),html:`<div class="card"><h2>${t('au.acct')}</h2><div class="row mt"><span class="ico">${g?GLOGO:I('user')}</span><div class="grow"><p class="b" style="overflow-wrap:anywhere">${esc(USER.email)}</p><p class="mute xs">${t(g?'au.via.g':'au.via.e')}</p></div></div>
  <div class="list mt">${g?'':`<button class="li" data-act="changePw"><span class="ico">${I('lock')}</span><span class="tx"><b>${t('au.changepw')}</b><span>${t('au.changepw.s')}</span></span></button>`}<button class="li" data-act="signOut"><span class="ico">${I('logout')}</span><span class="tx"><b>${t('au.signout')}</b></span></button><button class="li" data-act="deleteAcct"><span class="ico" style="color:var(--bad)">${I('trash')}</span><span class="tx"><b style="color:var(--bad)">${t('au.del')}</b><span>${t('au.del.s')}</span></span></button></div></div>
  <div class="list mt"><a class="li" href="https://bibimbite.com/privacy/" target="_blank" rel="noopener"><span class="ico">${I('shield')}</span><span class="tx"><b>${t('legal.privacy')}</b></span>${I('right','chev')}</a><a class="li" href="https://bibimbite.com/terms/" target="_blank" rel="noopener"><span class="ico">${I('file')}</span><span class="tx"><b>${t('legal.terms')}</b></span>${I('right','chev')}</a></div>
@@ -986,6 +1050,14 @@ A.planDown=()=>download('bibimbite-business-plan.txt',planText());A.planCopy=()=
 A.goalTab=b=>{goalTab=b.dataset.v;render()};A.mentTab=b=>{mentTab=b.dataset.v;render()};
 A.goalSheet=()=>openSheet(`<h2>${t('goal.add')}</h2><form data-form="goal" class="mt">${fld(t('goal.kind'),`<select class="in" name="kind">${Object.entries(KINDS).map(([k,l])=>`<option value="${k}">${t(l)}</option>`).join('')}</select>`)}${fld(t('goal.title'),'<input class="in" name="title" required>',t('goal.title.hint'))}${fld(t('goal.target'),'<input class="in" type="number" inputmode="decimal" min="0" name="target">',t('goal.target.hint'))}${fld(t('goal.date'),'<input class="in" type="date" name="date">')}<button class="btn full mt">${t('goal.add')}</button></form>`);
 A.goalDone=b=>{const g=S.goals.find(x=>x.id===b.dataset.id);g.done=!g.done;save();if(g.done){confetti(50);addXp(15)}render()};
+A.admType=b=>{Admin.type=b.dataset.v;render()};
+A.admShow=b=>{Admin.show=b.dataset.v;render()};
+A.admLoad=()=>Admin.load(true);
+A.admSet=async b=>{const x=(Admin.items||[]).find(y=>y.id===b.dataset.id),v=b.dataset.v;if(!x||x.status===v)return;const was=x.status;x.status=v;render();
+ try{await fsFetch(`/submissions/${encodeURIComponent(x.id)}?updateMask.fieldPaths=status&updateMask.fieldPaths=handledBy&updateMask.fieldPaths=updatedAt&currentDocument.exists=true`,{method:'PATCH',body:JSON.stringify({fields:{status:{stringValue:v},handledBy:{stringValue:USER.email||''},updatedAt:{timestampValue:new Date().toISOString()}}})});toast(t('adm.saved'),'check')}
+ catch(e){x.status=was;render();toast(t(e&&e.status===403?'adm.denied':'adm.saveErr'),'x')}};
+A.admCsv=()=>{const rows=Admin.list();if(!rows.length)return toast(t('adm.empty'),'info');const cols=['createdAt','type','status','name','email','region','lang','topic','date','business','location','module','rating','started','businessType','incomeBefore','incomeAfter','details','handledBy'];
+ const q=v=>{v=v==null?'':String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};download(`bibimbite-${Admin.type}-${today()}.csv`,'\ufeff'+[cols.join(','),...rows.map(r=>cols.map(c=>q(r[c])).join(','))].join('\n'))};
 A.del=b=>confirmSheet(t('delete.q'),()=>{S[b.dataset.c]=S[b.dataset.c].filter(x=>x.id!==b.dataset.id);save();render()});
 A.reqCopy=b=>{const x=S[b.dataset.c].find(y=>y.id===b.dataset.id);copyText(b.dataset.c==='reqs'?`${EN['mentor.ask']}\n${S.profile.name}\n${EN['mentor.topic']} ${x.a}\n${x.b?EN['mentor.date']+': '+x.b+'\n':''}${x.c||''}`:`${EN['fran.title']}\n${S.profile.name}\n${EN['fran.name']}: ${x.a}\n${EN['fran.location']} ${x.b}\n${x.c||''}`)};
 A.capFromPlan=()=>{const p=S.plan,v=capDraft;Object.assign(v,{plan:v.plan||[p.name,p.objectives].filter(Boolean).join('\n\n'),menu:v.menu||p.menu||'',startup:v.startup||p.startup||'',pricing:v.pricing||p.pricing||'',customers:v.customers||[p.customers,p.marketing].filter(Boolean).join('\n\n')});render()};
@@ -1008,9 +1080,9 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;i
   S.profile={name:nm,region:d.region||'',lang:setupDraft.lang,goal:setupDraft.goal,joined:new Date().toISOString(),email:USER.email,uid:USER.uid};setupDraft=null;save();$('#overlay').innerHTML='';navStack.length=0;go('home',{replace:true});render();confetti(80);return}
  if(k==='goal'){if(!d.title.trim())return;S.goals.unshift({id:uid(),kind:d.kind,title:d.title.trim(),target:d.target===''?null:+d.target,cur:0,date:d.date||null,done:false,at:new Date().toISOString()});save();closeSheet();addXp(5);render();toast(t('common.saved'))}
  else if(k==='rec'){if(!(+d.amount>0))return;S.fin.push({id:uid(),kind:d.kind,amount:+d.amount,cat:d.cat.trim(),date:d.date});trMonth=d.date.slice(0,7);save();closeSheet();addXp(5);render();toast(t('common.saved'))}
- else if(k==='fb'){S.fb.push({n:+f.dataset.n,rating,comment:d.comment,at:new Date().toISOString()});rating=0;save();toast(t('fb.saved'),'heart');render()}
- else if(k==='out'){S.outs.unshift({id:uid(),started:!!d.started,type:d.type,before:d.before===''?null:+d.before,after:d.after===''?null:+d.after,notes:d.notes,at:new Date().toISOString()});save();toast(t('out.saved'));render()}
- else if(k==='req'||k==='app'){S[k==='req'?'reqs':'apps'].unshift({id:uid(),a:d.a.trim(),b:d.b,c:d.c,status:k==='req'?'requested':'submitted',at:new Date().toISOString()});save();toast(t(k==='req'?'req.local':'fran.local'));render()}
+ else if(k==='fb'){S.fb.push({id:uid(),n:+f.dataset.n,rating,comment:d.comment,at:new Date().toISOString()});rating=0;save();toast(t(Sync.on()?'fb.sent':'fb.saved'),'heart');render();Inbox.send()}
+ else if(k==='out'){S.outs.unshift({id:uid(),started:!!d.started,type:d.type,before:d.before===''?null:+d.before,after:d.after===''?null:+d.after,notes:d.notes,at:new Date().toISOString()});save();toast(t(Sync.on()?'out.sent':'out.saved'));render();Inbox.send()}
+ else if(k==='req'||k==='app'){S[k==='req'?'reqs':'apps'].unshift({id:uid(),a:d.a.trim(),b:d.b,c:d.c,status:k==='req'?'requested':'submitted',at:new Date().toISOString()});save();toast(t(Sync.on()?(k==='req'?'mentor.sent':'fran.sent'):(k==='req'?'req.local':'fran.local')));render();Inbox.send()}
  else if(k==='profile'){Object.assign(S.profile,{name:d.name.trim(),region:d.region});save();toast(t('common.saved'));render()}
  else if(k==='shop'){const v=(d.item||'').trim();if(!v)return;S.shop.push({id:uid(),text:v,done:false});save();render();setTimeout(()=>$('[name=item]')?.focus(),30)}});
 let saveT=0;const soon=()=>{clearTimeout(saveT);saveT=setTimeout(save,500)};

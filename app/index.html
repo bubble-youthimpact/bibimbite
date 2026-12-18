@@ -21,6 +21,7 @@
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 @media (display-mode:standalone),(display-mode:fullscreen){:root{--sat:max(env(safe-area-inset-top,0px),28px);--sab:max(env(safe-area-inset-bottom,0px),8px)}}
 :root.native{--sat:max(env(safe-area-inset-top,0px),28px);--sab:max(env(safe-area-inset-bottom,0px),8px)}
+:root.cap{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-app-theme=light]{color-scheme:light}:root[data-app-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -460,6 +461,12 @@ function loadUserState(u){KEY=KEY_BASE+':'+u.uid;S=blank();let raw=null;try{raw=
  try{const th=localStorage.getItem('bibimbite-theme');if(th&&!S.ui.theme)S.ui.theme=th}catch(e){}
  if(S.profile){S.profile.uid=u.uid;S.profile.email=u.email||S.profile.email||''}applyTheme()}
 try{if(window.Capacitor||window.cordova||navigator.standalone)document.documentElement.classList.add('native')}catch(e){}
+/* Running inside the Android / iOS app (Capacitor)? */
+const CAP=(()=>{try{return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor:null}catch(e){return null}})();
+if(CAP)document.documentElement.classList.add('cap');
+const CAP_PL={};const capPlugin=n=>{if(!CAP)return null;if(CAP_PL[n])return CAP_PL[n];try{return CAP_PL[n]=window.capacitorExports&&capacitorExports.registerPlugin?capacitorExports.registerPlugin(n):(Capacitor.Plugins||{})[n]||null}catch(e){return null}};
+/* status bar icons: light on dark screens, dark on light screens */
+let capBarsDark=null;const capBars=dark=>{if(!CAP||capBarsDark===dark)return;capBarsDark=dark;try{capPlugin('SystemBars').setStyle({style:dark?'DARK':'LIGHT'}).catch(()=>{})}catch(e){}};
 const SITE_URL='https://bibimbite.com/';
 const IS_WEB=(()=>{try{return!document.documentElement.classList.contains('native')&&!matchMedia('(display-mode: standalone)').matches&&!matchMedia('(display-mode: fullscreen)').matches&&!matchMedia('(display-mode: minimal-ui)').matches}catch(e){return true}})();
 const toSite=()=>IS_WEB?`<a class="tosite" href="${SITE_URL}" target="_top">${I('left')}<span>${t('web.back')}</span></a>`:'';
@@ -532,6 +539,14 @@ function markSpeak(){document.querySelectorAll('[data-act=speak]').forEach(b=>{c
 let dl=null;
 async function download(filename,data){try{if(dl){await dl.save({filename,data});toast(t('common.saved'),'down');return}}catch(e){if(e&&e.code==='declined')return}
  try{const blob=data instanceof Blob?data:new Blob([data],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('common.saveError'),'x')}}
+function capNative(){
+ const T=capPlugin('TextToSpeech');
+ if(T)tts={speak:(text,o={})=>{const lang=o.language==='fr'?'fr-FR':o.language==='en'?'en-GB':undefined;return T.speak({text,lang,rate:.95}).catch(()=>T.speak({text,rate:.95}))},stop:()=>T.stop().catch(()=>{})};
+ const F=capPlugin('Filesystem'),SH=capPlugin('Share');
+ if(F&&SH)dl={save:async({filename,data})=>{
+  let w;if(data instanceof Blob&&!/^text\/|json|csv/.test(data.type)){const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(data)});w=await F.writeFile({path:filename,data:b64,directory:'CACHE'})}
+  else w=await F.writeFile({path:filename,data:data instanceof Blob?await data.text():String(data),directory:'CACHE',encoding:'utf8'});
+  try{await SH.share({title:filename,files:[w.uri]})}catch(e){if(/cancel/i.test(String(e&&(e.message||e))))throw{code:'declined'};throw e}}}}
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t('data.copied'),'copy')}catch(e){toast(t('common.saveError'),'x')}}
 
 /* ---------- routing ---------- */
@@ -558,6 +573,7 @@ function onNav(){const h=curHash();if(navReplace){navReplace=false}else if(navSt
 let cur={v:'home'},prevDepth=0,prevTab='home';const scrolls={};
 function render(){if(!D)return;stopSpeak();closeSheet();$('#overlay').innerHTML='';
  if(!authReady)return;
+ capBars(!USER||!S.profile||(()=>{const th=S.ui&&S.ui.theme;return th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)})());
  if(!USER||!S.profile){$('#bar').innerHTML='';$('#tabs').innerHTML='';$('#view').innerHTML='';$('#fabslot').innerHTML='';if(!USER)authScreen();else setupScreen();return}
  const r=parse(location.hash);if(r.v!=='quiz')Q=null;cur=r;const V=VIEWS[r.v]||VIEWS.home;const tab=TABOF[r.v]||'home';const depth=DEPTH[r.v]??1;
  let out;try{out=V(r)}catch(e){console.error(e);out={title:'',html:`<div class="empty">${I('info')}<p>${t('common.loadError')}</p></div>`}}
@@ -586,20 +602,25 @@ const loadScript=src=>new Promise((res,rej)=>{const el=document.createElement('s
 const fbUser=u=>u?{uid:u.uid,email:u.email||'',name:u.displayName||'',provider:(u.providerData||[]).some(p=>p.providerId==='google.com')?'google':'password'}:null;
 /* Can this page reach Firebase? The claude.ai preview blocks Google's servers; there the app falls back to demo accounts. */
 const APP_HOSTS=['bibimbite.com','www.bibimbite.com','bibimbite-f14ef.web.app','bibimbite-f14ef.firebaseapp.com'];
-async function firebaseReachable(){if(APP_HOSTS.includes(location.hostname)||navigator.onLine===false)return true;try{await fetch('https://'+FIREBASE_CONFIG.authDomain+'/__/auth/handler.js',{mode:'no-cors',cache:'no-store'});return true}catch(e){return false}}
+async function firebaseReachable(){if(CAP||APP_HOSTS.includes(location.hostname)||navigator.onLine===false)return true;try{await fetch('https://'+FIREBASE_CONFIG.authDomain+'/__/auth/handler.js',{mode:'no-cors',cache:'no-store'});return true}catch(e){return false}}
 const FirebaseAuth={mode:'firebase',
- async init(cb){await loadScript(`https://cdn.jsdelivr.net/npm/firebase@${FB_VERSION}/firebase-app-compat.js`);await loadScript(`https://cdn.jsdelivr.net/npm/firebase@${FB_VERSION}/firebase-auth-compat.js`);
+ async init(cb){const src=CAP?'vendor/':`https://cdn.jsdelivr.net/npm/firebase@${FB_VERSION}/`;await loadScript(src+'firebase-app-compat.js');await loadScript(src+'firebase-auth-compat.js');
   firebase.initializeApp(FIREBASE_CONFIG);this.a=firebase.auth();this.a.useDeviceLanguage();
-  try{await this.a.getRedirectResult()}catch(e){authErr=authMsg(e)}
+  if(!CAP){try{await this.a.getRedirectResult()}catch(e){authErr=authMsg(e)}}
   this.a.onAuthStateChanged(u=>cb(fbUser(u)))},
  async signUp(name,email,pw){const c=await this.a.createUserWithEmailAndPassword(email,pw);try{await c.user.updateProfile({displayName:name})}catch(e){}},
  signIn(email,pw){return this.a.signInWithEmailAndPassword(email,pw)},
- async google(){const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+ async google(){
+  if(CAP){const FA=capPlugin('FirebaseAuthentication');let r;
+   try{r=await FA.signInWithGoogle()}catch(e){const m=String(e&&(e.message||e)||'');if(/cancel/i.test(m))throw{code:'auth/popup-closed-by-user'};throw{code:'native/'+m.slice(0,90)}}
+   const c=r&&r.credential;if(!c||!c.idToken)throw{code:'native/no-id-token'};
+   return this.a.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(c.idToken,c.accessToken||null))}
+  const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
   /* Inside the Play Store app (or an installed Android app) a pop-up can't hand the sign-in back, so go to Google's page and come back */
   if(/Android/i.test(navigator.userAgent)&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||document.referrer.startsWith('android-app://')))return this.a.signInWithRedirect(pr);
   try{await this.a.signInWithPopup(pr)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code))return this.a.signInWithRedirect(pr);throw e}},
  reset(email){return this.a.sendPasswordResetEmail(email)},
- signOut(){return this.a.signOut()},
+ async signOut(){if(CAP){try{await capPlugin('FirebaseAuthentication').signOut()}catch(e){}}return this.a.signOut()},
  deleteAccount(){return this.a.currentUser.delete()}};
 /* Demo accounts: kept on this device only, so the screens can be tried before Firebase is connected. */
 /* ===== Account sync: Firestore document users/{uid} = {state:'<json>', t:<ms>, v:1, updated:<time>} =====
@@ -1008,7 +1029,7 @@ A.google=async()=>{if(authBusy)return;showAuthErr('');
  authBusy='google';
  /* Firebase loads Google's helper (apis.google.com) before opening the Google window; if something blocks it, it waits forever */
  const gStop=k=>{if(authBusy==='google'){authBusy='';render();showAuthErr(X[k])}};
- const gWatch=setTimeout(()=>{if(typeof gapi==='undefined'||!gapi.iframes)gStop('au.g.blocked')},20000),gWatch2=setTimeout(()=>gStop('au.g.stuck'),90000);const b=$('[data-act=google]');if(b){b.disabled=true;b.firstElementChild.outerHTML='<span class="spin"></span>'}
+ const gWatch=CAP?0:setTimeout(()=>{if(typeof gapi==='undefined'||!gapi.iframes)gStop('au.g.blocked')},20000),gWatch2=CAP?0:setTimeout(()=>gStop('au.g.stuck'),90000);const b=$('[data-act=google]');if(b){b.disabled=true;b.firstElementChild.outerHTML='<span class="spin"></span>'}
  try{await Auth.google()}catch(e){authBusy='';const m=authMsg(e);render();showAuthErr(m)}finally{clearTimeout(gWatch);clearTimeout(gWatch2)}};
 A.forgot=()=>{const em=($('#auEmail')||{}).value||authDraft.email||'';openSheet(`<h2>${t('au.reset.t')}</h2><p class="mute sm mt2">${t('au.reset.s')}</p><form data-form="reset" class="mt" novalidate>${fld(t('auth.email'),`<input class="in" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" value="${esc(em)}" required>`)}<p class="ferr" id="resetErr" hidden></p><button class="btn full mt">${t('au.reset.go')}</button></form>`)};
 A.suLang=b=>{setupDraft.lang=b.dataset.v;document.querySelectorAll('[data-act=suLang]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -1116,13 +1137,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contai
 
 /* ---------- boot ---------- */
 async function loadData(){if(window.BIB_DATA)return window.BIB_DATA;const res=await fetch('content.json');const total=+res.headers.get('Content-Length')||0;const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#splashMsg').textContent=`Loading lessons… ${Math.round(got/1024)} KB${total?' of '+Math.round(total/1024)+' KB':''}`}const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(all))}
-if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if(!CAP&&'serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 (async()=>{try{D=await loadData();EN=D.en}catch(e){console.error(e);$('#splashMsg').textContent='We could not load the lessons. Check your connection and try again.';return}
  const t0=performance.now();let previewDemo=false;Auth=DemoAuth;if(FIREBASE_CONFIG){if(await firebaseReachable())Auth=FirebaseAuth;else previewDemo=true}DemoAuth.preview=previewDemo;
- const done=()=>{setTimeout(()=>$('#splash')?.classList.add('out'),Math.max(0,700-(performance.now()-t0)));setTimeout(()=>$('#splash')?.remove(),1300)};
+ let started=false;const slow=setTimeout(()=>{if(!started&&$('#splashMsg'))$('#splashMsg').innerHTML='This is taking longer than usual. Check your connection.<br><button class="btn lime small" style="margin-top:14px" onclick="location.reload()">Try again</button>'},15000);
+ const done=()=>{if(started)return;started=true;clearTimeout(slow);setTimeout(()=>$('#splash')?.classList.add('out'),Math.max(0,700-(performance.now()-t0)));setTimeout(()=>$('#splash')?.remove(),1300)};
  try{await Auth.init(u=>{onUser(u);checkBadges();done()})}catch(e){console.error(e);$('#splashMsg').innerHTML='We could not reach the sign-in service. Check your connection and try again.<br><button class="btn lime small" style="margin-top:14px" onclick="location.reload()">Try again</button>'}})();
-(async()=>{const c=window.claude;if(!c||!c.use)return;
- c.use('tts').then(x=>{tts=x}).catch(()=>{});c.use('downloads').then(x=>{dl=x}).catch(()=>{});
+if(CAP)capNative();
+(async()=>{const c=window.claude;if(CAP||!c||!c.use)return;
+ c.use('tts').then(x=>{tts=x}).catch(()=>{});c.use('downloads').then(x=>{dl=x}).catch(()=>{})
 })();
 }
 </script>

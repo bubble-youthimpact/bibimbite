@@ -595,6 +595,8 @@ const FirebaseAuth={mode:'firebase',
  async signUp(name,email,pw){const c=await this.a.createUserWithEmailAndPassword(email,pw);try{await c.user.updateProfile({displayName:name})}catch(e){}},
  signIn(email,pw){return this.a.signInWithEmailAndPassword(email,pw)},
  async google(){const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  /* Inside the Play Store app (or an installed Android app) a pop-up can't hand the sign-in back, so go to Google's page and come back */
+  if(/Android/i.test(navigator.userAgent)&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||document.referrer.startsWith('android-app://')))return this.a.signInWithRedirect(pr);
   try{await this.a.signInWithPopup(pr)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code))return this.a.signInWithRedirect(pr);throw e}},
  reset(email){return this.a.sendPasswordResetEmail(email)},
  signOut(){return this.a.signOut()},

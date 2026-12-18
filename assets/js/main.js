@@ -304,7 +304,7 @@
 
   /* ---------- "Open the app" bar on phones ---------- */
   (function () {
-    var APP_URL = "https://app.bibimbite.com/";
+    var APP_URL = (function () { var me = document.querySelector('script[src*="assets/js/main.js"]'); return new URL("../../app/", me ? me.src : location.href).href; })();
     var KEY = "bb-app-bar-closed";
     if (isPreview || body.getAttribute("data-section") === "app") return;
     if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return;

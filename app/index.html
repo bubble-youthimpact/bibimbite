@@ -362,6 +362,29 @@ ul.bl,ol.bl{margin:10px 0 0;padding-left:22px}ul.bl li+li,ol.bl li+li{margin-top
 .xp-pop{position:absolute;z-index:56;left:50%;top:calc(var(--sat) + 68px);display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:99px;background:var(--lime);color:var(--onlime);font-weight:850;font-size:16px;box-shadow:0 6px 20px #0003;pointer-events:none;animation:xp 1.6s cubic-bezier(.2,.8,.2,1) forwards;white-space:nowrap}.xp-pop svg{width:18px;height:18px;fill:currentColor}
 @keyframes xp{0%{opacity:0;transform:translate(-50%,-14px) scale(.9)}15%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
 @media print{body{overflow:visible}#bar,#tabs,.no-print{display:none!important}#app{height:auto;box-shadow:none}#view{overflow:visible}}
+
+/* sign-in / create account: fit on one screen */
+.auth .scr{padding:calc(var(--sat) + 18px) max(24px,calc((100% - 440px)/2)) calc(16px + var(--sab))}
+.auth h1{font-size:27px;margin-top:14px;line-height:1.15}
+.auth .sub{font-size:15px;margin-top:6px;line-height:1.4}
+.auth .mt3{margin-top:16px}
+.auth .seg button{min-height:40px}
+.auth .gbtn{min-height:48px;border-radius:14px}
+.auth .or{margin:12px 0 2px}
+.auth form .fld{margin-top:10px}
+.auth label.f{font-size:13px;margin-bottom:4px}
+.auth .in{min-height:46px;padding-top:8px;padding-bottom:8px}
+.auth .hint{font-size:12px;margin-top:3px}
+.auth #auGo{margin-top:14px;min-height:48px}
+.auth .legal{font-size:12px;line-height:1.45;margin-top:12px}
+.auth .swap{margin-top:8px}
+.auth #auPw::placeholder{color:transparent}
+.onb.auth{container-type:size;container-name:auth}
+@container auth (max-height:780px){.auth .aubrand{display:none}.auth h1{margin-top:0;font-size:25px}.auth .scr{padding-top:calc(var(--sat) + 14px)}}
+@container auth (max-height:700px){.auth .sub{display:none}.auth .mt3{margin-top:12px}.auth .in{min-height:44px}.auth .gbtn,.auth #auGo{min-height:46px}.auth .or{margin:8px 0 0}.auth form .fld{margin-top:8px}.auth .legal{margin-top:10px}.auth h1{font-size:24px}.auth .scr{padding-top:calc(var(--sat) + 10px);padding-bottom:calc(10px + var(--sab))}}
+@container auth (max-height:600px){.auth h1{font-size:22px}.auth .in{min-height:42px}.auth .gbtn,.auth #auGo{min-height:44px}.auth label.f{margin-bottom:3px}.auth .pwbox+.hint{display:none}.auth #auPw::placeholder{color:#a9bcae}.auth .legal{font-size:11.5px;margin-top:8px}.auth .scr{padding-bottom:calc(10px + var(--sab))}}
+/* no visible scrollbars; scrolling still works */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 </style>
 <div id="scrim" data-act="closeSheet"></div>
 <section id="sheet" role="dialog" aria-modal="true" aria-label="Panel"></section>
@@ -638,7 +661,7 @@ function introScreen(){const pw=PATH.map(([p,c])=>`<div><i style="background:${c
  const s=$('#onbS');s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);document.querySelectorAll('.onb .dots i').forEach((d,j)=>d.classList.toggle('on',i===j));$('#onbNext').textContent=X[i===slides.length-1?'au.create':'onb.next']},{passive:true})}
 function authScreen(){if(!introSeen)return introScreen();const up=authMode==='signup',demo=Auth&&Auth.mode==='demo';
  $('#overlay').innerHTML=`<div class="onb auth"><div class="scr"><div class="wrap">
- <div class="row" style="gap:12px">${LOGO(48)}<b style="font-size:18px">Bibimbite</b></div>
+ <div class="row aubrand" style="gap:10px">${LOGO(36)}<b style="font-size:17px">Bibimbite</b></div>
  <h1>${t(up?'au.up.t':'au.in.t')}</h1><p class="sub">${t(up?'au.up.s':'au.in.s')}</p>
  <div class="seg dk mt3" role="tablist">${[['signin','au.in'],['signup','au.up']].map(([k,l])=>`<button role="tab" data-act="authMode" data-v="${k}" aria-pressed="${authMode===k}" aria-selected="${authMode===k}">${t(l)}</button>`).join('')}</div>
  <button class="gbtn mt3" data-act="google" ${authBusy?'disabled':''}>${authBusy==='google'?'<span class="spin"></span>':GLOGO}<span>${t('au.google')}</span></button>
@@ -646,12 +669,12 @@ function authScreen(){if(!introSeen)return introScreen();const up=authMode==='si
  <form data-form="auth" novalidate>
  ${up?fld(t('auth.name'),`<input class="in" id="auName" name="name" autocomplete="name" value="${esc(authDraft.name)}" required>`):''}
  ${fld(t('auth.email'),`<input class="in" id="auEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(authDraft.email)}" required>`)}
- ${fld(t('auth.password'),`<div class="pwbox"><input class="in" id="auPw" name="pw" type="password" autocomplete="${up?'new-password':'current-password'}" required ${up?'minlength="8"':''}><button type="button" class="ib eye" data-act="pwEye" aria-label="${t('au.show')}" aria-pressed="false">${I('eye')}</button></div>`,up?t('au.pwHint'):'')}
+ ${fld(t('auth.password'),`<div class="pwbox"><input class="in" id="auPw" name="pw" type="password" autocomplete="${up?'new-password':'current-password'}" required ${up?`minlength="8" placeholder="${t('au.pwHint')}"`:''}><button type="button" class="ib eye" data-act="pwEye" aria-label="${t('au.show')}" aria-pressed="false">${I('eye')}</button></div>`,up?t('au.pwHint'):'')}
  <div id="authErr" class="autherr" role="alert" ${authErr?'':'hidden'}>${esc(authErr)}</div>
  <button class="btn full lime mt" id="auGo" ${authBusy?'disabled':''}>${authBusy==='form'?'<span class="spin"></span>':''}${t(up?'au.up.go':'au.in.go')}</button></form>
  ${up?'':`<div style="text-align:center" class="mt2"><button class="linkbtn" data-act="forgot">${t('au.forgot')}</button></div>`}
  <p class="legal">${t('au.legal')} <a href="https://bibimbite.com/terms/" target="_blank" rel="noopener">${t('legal.terms')}</a> ${t('au.and')} <a href="https://bibimbite.com/privacy/" target="_blank" rel="noopener">${t('legal.privacy')}</a>${t('au.legal2')}</p>
- <p class="swap">${t(up?'au.swap.in':'au.swap.up')} <button class="linkbtn" data-act="authMode" data-v="${up?'signin':'signup'}">${t(up?'au.in':'au.up')}</button></p>
+ ${up?'':`<p class="swap">${t('au.swap.up')} <button class="linkbtn" data-act="authMode" data-v="signup">${t('au.up')}</button></p>`}
  ${demo?`<p class="demo">${I('info','ic')} ${t(Auth.preview?'au.demo.preview':'au.demo')}</p>`:''}
  </div></div></div>`}
 let setupDraft=null;

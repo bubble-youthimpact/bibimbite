@@ -1,5 +1,5 @@
 /* Bibimbite app offline cache. Change VERSION whenever you upload new app files. */
-const VERSION = 'bibimbite-2026-12-18d';
+const VERSION = 'bibimbite-2026-12-18e';
 const CORE = ['./', 'index.html', 'content.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const FB = '10.12.2'; // keep in step with FB_VERSION in index.html
 const LIBS = ['firebase-app-compat.js', 'firebase-auth-compat.js'].map(f => `https://cdn.jsdelivr.net/npm/firebase@${FB}/${f}`);

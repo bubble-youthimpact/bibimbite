@@ -547,7 +547,7 @@ function parse(h){h=(h||'').replace(/^#/,'');let m;
  return{v:h}}
 const TABOF={admin:'admin',home:'home',learn:'learn',module:'learn',lesson:'learn',quiz:'learn',sheet:'learn',recipes:'recipes',recipe:'recipes',shop:'recipes',tools:'tools',me:'me',goals:'me',badges:'me',cert:'me',mentor:'me',account:'me',about:'me',backup:'me',search:'home'};
 const DEPTH={admin:0,home:0,learn:0,recipes:0,tools:0,me:0,module:1,recipe:1,goals:1,badges:1,cert:1,mentor:1,account:1,about:1,backup:1,search:1,shop:1,lesson:2,quiz:2,sheet:2};
-function parent(r){return{module:'learn',lesson:'m-'+r.n,quiz:'m-'+r.n,sheet:'m-'+r.n,recipe:'recipes',search:'home',shop:'recipes'}[r.v]||'me'}
+function backTarget(r){return{module:'learn',lesson:'m-'+r.n,quiz:'m-'+r.n,sheet:'m-'+r.n,recipe:'recipes',search:'home',shop:'recipes'}[r.v]||'me'}
 /* navigation history: back returns to the page the person came from */
 const navStack=[];let lastHash=location.hash,navReplace=false;
 const curHash=()=>location.hash||'#home';
@@ -991,7 +991,7 @@ function searchRes(){const q=searchQ.trim().toLowerCase();if(q.length<2)return`<
 const A={};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.matches('[aria-disabled=true]')){e.preventDefault();buzz(6);const h=g.dataset.go;if(h==='recipes-saved'){recF='saved';go('recipes')}else go(h,{replace:!!g.dataset.replace});return}
  const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]){if(a.tagName==='INPUT'&&a.type==='checkbox'){}else e.preventDefault();A[a.dataset.act](a,e)}});
-A.back=()=>{const t=navStack.pop()||'#'+parent(cur);navReplace=true;if(curHash()===t){navReplace=false;render()}else location.replace(t)};
+A.back=()=>{const t=navStack.pop()||'#'+backTarget(cur);navReplace=true;if(curHash()===t){navReplace=false;render()}else location.replace(t)};
 A.closeSheet=closeSheet;A.confirmYes=()=>{closeSheet();pendingConfirm&&pendingConfirm();pendingConfirm=null};
 A.onbHave=()=>{introSeen=true;try{localStorage.setItem('bibimbite-intro','1')}catch(e){}authMode='signin';authErr='';render()};
 A.onbNext=()=>{const s=$('#onbS'),n=s.children.length,i=Math.round(s.scrollLeft/s.clientWidth);if(i<n-1){s.scrollTo({left:(i+1)*s.clientWidth,behavior:reduce?'auto':'smooth'});return}

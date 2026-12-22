@@ -540,6 +540,8 @@ let dl=null;
 async function download(filename,data){try{if(dl){await dl.save({filename,data});toast(t('common.saved'),'down');return}}catch(e){if(e&&e.code==='declined')return}
  try{const blob=data instanceof Blob?data:new Blob([data],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('common.saveError'),'x')}}
 function capNative(){
+ /* Android back button: close what's open, then go back, then Home, then leave the app in the background */
+ const AP=capPlugin('App');if(AP&&AP.addListener)AP.addListener('backButton',()=>{try{hardwareBack(AP)}catch(e){}});
  const T=capPlugin('TextToSpeech');
  if(T)tts={speak:(text,o={})=>{const lang=o.language==='fr'?'fr-FR':o.language==='en'?'en-GB':undefined;return T.speak({text,lang,rate:.95}).catch(()=>T.speak({text,rate:.95}))},stop:()=>T.stop().catch(()=>{})};
  const F=capPlugin('Filesystem'),SH=capPlugin('Share');
@@ -893,6 +895,17 @@ function cookMode(slug){const R=D.recipes.find(x=>x.slug===slug),x=rtext(R),n=x.
  addEventListener('keydown',cookKeys)}
 function cookKeys(e){if(!$('#cookS'))return removeEventListener('keydown',cookKeys);if(e.key==='ArrowRight')cookStep(1);if(e.key==='ArrowLeft')cookStep(-1);if(e.key==='Escape')closeCook()}
 function cookStep(d){const s=$('#cookS');const i=Math.round(s.scrollLeft/s.clientWidth)+d;s.scrollTo({left:i*s.clientWidth,behavior:reduce?'auto':'smooth'})}
+function hardwareBack(AP){
+ const out=()=>AP.minimizeApp().catch(()=>{});
+ if($('#sheet').classList.contains('on')){closeSheet();pendingConfirm=null;return}
+ if($('#cookS')){closeCook();return}
+ const onb=$('#onbS');if(onb){const i=Math.round(onb.scrollLeft/onb.clientWidth);if(i>0){onb.scrollTo({left:(i-1)*onb.clientWidth,behavior:reduce?'auto':'smooth'});return}return out()}
+ if($('#overlay .onb'))return out();
+ if(!USER||!S.profile)return out();
+ const depth=DEPTH[cur.v]??1;
+ if(depth>0)return A.back();
+ if(cur.v!=='home'){navStack.length=0;go('home',{replace:true});return}
+ out()}
 function closeCook(){clearInterval(cookTimer);cookTimer=null;stopSpeak();$('#overlay').innerHTML='';removeEventListener('keydown',cookKeys)}
 VIEWS.shop=()=>({title:t('shop'),html:`<form data-form="shop" class="row"><input class="in grow" name="item" placeholder="${t('shop.add')}" aria-label="${t('shop.add')}"><button class="btn" style="width:54px;padding:0" aria-label="${t('shop.add')}">${I('plus')}</button></form>
  ${S.shop.length?`<div class="card mt">${S.shop.map(it=>`<div class="row shoprow"><label class="chk plain grow ${it.done?'doneit':''}"><input type="checkbox" data-act="shopTick" data-id="${it.id}" ${it.done?'checked':''}><span>${esc(it.text)}${it.src?`<br><span class="mute xs">${esc(it.src)}</span>`:''}</span></label><button class="ib" data-act="shopDel" data-id="${it.id}" aria-label="${t('common.delete')}">${I('trash')}</button></div>`).join('')}</div>${S.shop.some(i=>i.done)?`<button class="btn ghost full mt" data-act="shopClear">${t('shop.clear')}</button>`:''}`:`<div class="empty">${I('cart')}<p>${t('shop.empty')}</p><button class="btn alt mt" data-go="recipes">${t('recipes.title')}</button></div>`}`});

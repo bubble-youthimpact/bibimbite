@@ -540,6 +540,7 @@ let dl=null;
 async function download(filename,data){try{if(dl){await dl.save({filename,data});toast(t('common.saved'),'down');return}}catch(e){if(e&&e.code==='declined')return}
  try{const blob=data instanceof Blob?data:new Blob([data],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('common.saveError'),'x')}}
 function capNative(){
+ if(IS_IOS_APP)swipeBack();
  /* Android back button: close what's open, then go back, then Home, then leave the app in the background */
  const AP=capPlugin('App');if(AP&&AP.addListener)AP.addListener('backButton',()=>{try{hardwareBack(AP)}catch(e){}});
  const T=capPlugin('TextToSpeech');
@@ -909,6 +910,21 @@ function cookMode(slug){const R=D.recipes.find(x=>x.slug===slug),x=rtext(R),n=x.
  addEventListener('keydown',cookKeys)}
 function cookKeys(e){if(!$('#cookS'))return removeEventListener('keydown',cookKeys);if(e.key==='ArrowRight')cookStep(1);if(e.key==='ArrowLeft')cookStep(-1);if(e.key==='Escape')closeCook()}
 function cookStep(d){const s=$('#cookS');const i=Math.round(s.scrollLeft/s.clientWidth)+d;s.scrollTo({left:i*s.clientWidth,behavior:reduce?'auto':'smooth'})}
+/* iPhone: swipe from the left edge to go back (iOS has no back button) */
+function swipeBack(){
+ let st=null;const EDGE=28,GO=80;
+ const can=()=>{if($('#sheet').classList.contains('on')||$('#cookS'))return true;if($('#overlay .onb'))return false;if(!USER||!S.profile)return false;return(DEPTH[cur.v]??1)>0};
+ const els=()=>[$('#view'),$('#bar')];
+ const move=x=>{for(const e of els())if(e){e.style.transition='none';e.style.transform=x?`translateX(${x}px)`:'';e.style.opacity=x?String(1-Math.min(x/innerWidth,1)*.35):''}};
+ const reset=()=>{for(const e of els())if(e){e.style.transition='transform .2s ease,opacity .2s ease';e.style.transform='';e.style.opacity=''}};
+ document.addEventListener('touchstart',e=>{const t=e.touches[0];st=(e.touches.length===1&&t.clientX<=EDGE&&can())?{x:t.clientX,y:t.clientY,t:Date.now(),on:false}:null},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;
+  if(!st.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(dx>10&&dx>Math.abs(dy)*1.5)st.on=true;else return}
+  if(e.cancelable)e.preventDefault();if(!$('#sheet').classList.contains('on')&&!$('#cookS'))move(Math.max(0,dx))},{passive:false});
+ const end=e=>{if(!st)return;const t=(e.changedTouches||[])[0],dx=t?t.clientX-st.x:0,fast=dx>40&&Date.now()-st.t<250,was=st.on;st=null;
+  if(was&&(dx>GO||fast)){move(0);reset();if($('#sheet').classList.contains('on')){closeSheet();pendingConfirm=null}else if($('#cookS'))closeCook();else A.back()}else reset()};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{if(st){st=null;reset()}},{passive:true});
+}
 function hardwareBack(AP){
  const out=()=>AP.minimizeApp().catch(()=>{});
  if($('#sheet').classList.contains('on')){closeSheet();pendingConfirm=null;return}

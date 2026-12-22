@@ -1052,7 +1052,10 @@ function searchRes(){const q=searchQ.trim().toLowerCase();if(q.length<2)return`<
 
 /* ---------- events ---------- */
 const A={};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.matches('[aria-disabled=true]')){e.preventDefault();buzz(6);const h=g.dataset.go;if(h==='recipes-saved'){recF='saved';go('recipes')}else go(h,{replace:!!g.dataset.replace});return}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.matches('[aria-disabled=true]')){e.preventDefault();const h=g.dataset.go;
+ /* tapping the tab you're already on: no reload; scroll to the top if scrolled down */
+ if(g.closest('#tabs')&&curHash()==='#'+h){const v=$('#view');if(v&&v.scrollTop>0)v.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+ buzz(6);if(h==='recipes-saved'){recF='saved';go('recipes')}else go(h,{replace:!!g.dataset.replace});return}
  const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]){if(a.tagName==='INPUT'&&a.type==='checkbox'){}else e.preventDefault();A[a.dataset.act](a,e)}});
 A.back=()=>{const t=navStack.pop()||'#'+backTarget(cur);navReplace=true;if(curHash()===t){navReplace=false;render()}else location.replace(t)};
 A.closeSheet=closeSheet;A.confirmYes=()=>{closeSheet();pendingConfirm&&pendingConfirm();pendingConfirm=null};

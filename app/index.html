@@ -914,16 +914,13 @@ function cookStep(d){const s=$('#cookS');const i=Math.round(s.scrollLeft/s.clien
 function swipeBack(){
  let st=null;const EDGE=28,GO=80;
  const can=()=>{if($('#sheet').classList.contains('on')||$('#cookS'))return true;if($('#overlay .onb'))return false;if(!USER||!S.profile)return false;return(DEPTH[cur.v]??1)>0};
- const els=()=>[$('#view'),$('#bar')];
- const move=x=>{for(const e of els())if(e){e.style.transition='none';e.style.transform=x?`translateX(${x}px)`:'';e.style.opacity=x?String(1-Math.min(x/innerWidth,1)*.35):''}};
- const reset=()=>{for(const e of els())if(e){e.style.transition='transform .2s ease,opacity .2s ease';e.style.transform='';e.style.opacity=''}};
  document.addEventListener('touchstart',e=>{const t=e.touches[0];st=(e.touches.length===1&&t.clientX<=EDGE&&can())?{x:t.clientX,y:t.clientY,t:Date.now(),on:false}:null},{passive:true});
  document.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;
   if(!st.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(dx>10&&dx>Math.abs(dy)*1.5)st.on=true;else return}
-  if(e.cancelable)e.preventDefault();if(!$('#sheet').classList.contains('on')&&!$('#cookS'))move(Math.max(0,dx))},{passive:false});
+  if(e.cancelable)e.preventDefault()},{passive:false});
  const end=e=>{if(!st)return;const t=(e.changedTouches||[])[0],dx=t?t.clientX-st.x:0,fast=dx>40&&Date.now()-st.t<250,was=st.on;st=null;
-  if(was&&(dx>GO||fast)){move(0);reset();if($('#sheet').classList.contains('on')){closeSheet();pendingConfirm=null}else if($('#cookS'))closeCook();else A.back()}else reset()};
- document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{if(st){st=null;reset()}},{passive:true});
+  if(was&&(dx>GO||fast)){if($('#sheet').classList.contains('on')){closeSheet();pendingConfirm=null}else if($('#cookS'))closeCook();else A.back()}};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{st=null},{passive:true});
 }
 function hardwareBack(AP){
  const out=()=>AP.minimizeApp().catch(()=>{});
